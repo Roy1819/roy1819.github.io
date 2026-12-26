@@ -1,5 +1,5 @@
 // קודם רשת, כדי לקבל עדכונים; בלי אינטרנט, העותק השמור
-const C='madrid-1798298597257',F=["./","manifest.json","icon.png","f0.woff2","f1.woff2","f2.woff2","f3.woff2","f4.woff2","f5.woff2"];
+const C='madrid-1798300018236',F=["./","manifest.json","icon.png","f0.woff2","f1.woff2","f2.woff2","f3.woff2","f4.woff2","f5.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='madrid-key').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
